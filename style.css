@@ -172,3 +172,29 @@ select{
     color:green;
     font-weight:bold;
 }
+
+.setting{
+
+    background:#eef6ff;
+    border:1px solid #1976d2;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:10px;
+
+}
+
+.setting input{
+
+    width:120px;
+    margin:0 10px;
+}
+
+.setting button{
+
+    background:#4CAF50;
+}
+
+.setting button:hover{
+
+    background:#388E3C;
+}

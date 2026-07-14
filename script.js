@@ -2,6 +2,8 @@ const list=document.getElementById("list");
 
 let data=JSON.parse(localStorage.getItem("attendance"))||[];
 
+loadLimitTime();
+
 show();
 
 setInterval(clock,1000);
@@ -50,14 +52,27 @@ function attendance(){
     const time = now.toLocaleTimeString();
 
     // 遅刻判定（9:20まで出席）
-    let status = "出席";
+    const limit =
+document.getElementById("limitTime").value;
 
-    const hour = now.getHours();
-    const minute = now.getMinutes();
+const parts = limit.split(":");
 
-    if (hour > 8 || (hour === 9 && minute > 20)) {
-        status = "遅刻";
-    }
+const limitHour = Number(parts[0]);
+const limitMinute = Number(parts[1]);
+
+let status = "出席";
+
+if(
+    now.getHours() > limitHour ||
+    (
+        now.getHours()==limitHour &&
+        now.getMinutes()>limitMinute
+    )
+){
+
+    status="遅刻";
+
+}
 
     data.push({
         number: number,
@@ -150,28 +165,28 @@ show();
 function downloadCSV(){
 
     const exportData = [...data].sort(
-    (a, b) => Number(a.number) - Number(b.number)
+        (a,b)=>Number(a.number)-Number(b.number)
     );
 
-    csv += `"${x.number}","${x.name}","${x.date}","${x.time}","${x.status}"\n`;
+    let csv = "出席番号,名前,日付,時間,状態\n";
 
-    exportData.forEach(x => {
-    csv += `"${x.number}","${x.name}","${x.date}","${x.time}"\n`;
+    exportData.forEach(x=>{
+        csv += `"${x.number}","${x.name}","${x.date}","${x.time}","${x.status}"\n`;
     });
 
-    // UTF-8 BOMを付ける
-    const bom = "\uFEFF";
+    const bom="\uFEFF";
 
-    const blob = new Blob(
-        [bom + csv],
-        { type: "text/csv;charset=utf-8;" }
+    const blob=new Blob(
+        [bom+csv],
+        {type:"text/csv;charset=utf-8;"}
     );
 
-    const url = URL.createObjectURL(blob);
+    const url=URL.createObjectURL(blob);
 
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "出席一覧.csv";
+    const a=document.createElement("a");
+
+    a.href=url;
+    a.download="出席一覧.csv";
     a.click();
 
     URL.revokeObjectURL(url);
@@ -191,15 +206,56 @@ function showHistory(){
 
     history.forEach(x=>{
 
-        tbody.innerHTML += `
-        <tr>
-            <td>${x.number}</td>
-            <td>${x.name}</td>
-            <td>${x.date}</td>
-            <td>${x.time}</td>
-        </tr>
-        `;
+    tbody.innerHTML += `
+    <tr>
+        <td>${x.number}</td>
+        <td>${x.name}</td>
+        <td>${x.date}</td>
+        <td>${x.time}</td>
+        <td class="${x.status === '遅刻' ? 'late' : 'present'}">
+            ${x.status}
+        </td>
+    </tr>
+    `;
 
     });
+
+}
+
+function saveLimitTime(){
+
+    const limitTime =
+    document.getElementById("limitTime").value;
+
+    if(limitTime==""){
+
+        alert("時間を入力してください");
+        return;
+
+    }
+
+    localStorage.setItem(
+        "limitTime",
+        limitTime
+    );
+
+    alert("締切時間を保存しました");
+
+}
+
+function loadLimitTime(){
+
+    const limit =
+    localStorage.getItem("limitTime");
+
+    if(limit){
+
+        document.getElementById("limitTime").value=limit;
+
+    }else{
+
+        document.getElementById("limitTime").value="09:20";
+
+    }
 
 }
