@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>出席履歴</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+<h1>出席履歴</h1>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>出席番号</th>
+<th>名前</th>
+<th>日付</th>
+<th>時間</th>
+
+</tr>
+
+</thead>
+
+<tbody id="historyList">
+
+</tbody>
+
+</table>
+
+<br>
+
+<button onclick="location.href='index.html'">
+← 出席画面へ戻る
+</button>
+
+<button onclick="downloadCSV()">
+Excel保存
+</button>
+
+<button onclick="deleteAll()">
+履歴を全削除
+</button>
+
+</div>
+
+<script src="script.js"></script>
+
+<script>
+showHistory();
+</script>
+
+</body>
+</html>
